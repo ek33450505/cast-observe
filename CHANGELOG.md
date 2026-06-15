@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0] — 2026-06-15
+
+### Fixed
+
+- `cast-dash.py`: backport ISO-8601 T/Z date handling fix from flagship v8 — `date(started_at)` now uses `replace(replace(started_at,'T',' '),'Z','')` so today-filter works correctly for timestamps stored in ISO-8601 format
+- `observe-db-init.sh`: resolve shared cast.db schema conflict with flagship v8 (critical data-integrity fix)
+  - Removed early-exit guard that caused all observe-specific columns to be silently skipped when flagship had already initialized the DB
+  - Removed `PRAGMA user_version = 1` from the SQL block; user_version is now set only on a fresh DB and never downgrades flagship's value (e.g. 8)
+  - Added unconditional additive `ALTER TABLE` block for observe-specific columns: `sessions.(total_input_tokens, total_output_tokens, total_cost_usd, model)`, `agent_runs.(task_summary, prompt, project)`, `routing_events.match_type`
+  - Whichever initializer runs first, the other now only ADDs its missing columns — no divergent CREATE, no INSERT failures
+
 ## [v0.2.1] — 2026-06-05
 
 ### Fixed
