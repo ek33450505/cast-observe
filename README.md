@@ -3,7 +3,7 @@
 Session-level cost tracking and agent run history for Claude Code, with no framework required.
 
 [![CI](https://github.com/ek33450505/cast-observe/actions/workflows/ci.yml/badge.svg)](https://github.com/ek33450505/cast-observe/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-0.2.0-blue)
+![version](https://img.shields.io/badge/version-0.3.0-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 ![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey)
 
